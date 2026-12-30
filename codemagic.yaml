@@ -1,0 +1,20 @@
+# Builds the iPhone app on Codemagic's Macs, the other way beside GitHub's own.
+workflows:
+  iphone:
+    name: iPhone app
+    instance_type: mac_mini_m2
+    max_build_duration: 25
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build the app
+        script: bash iphone/build.sh
+      - name: Try it on a simulated iPhone
+        ignore_failure: true
+        script: |
+          mkdir -p iphone/shots
+          (bash iphone/build.sh sim && bash iphone/test.sh) 2>&1 | tee iphone/shots/log.txt
+          (cd iphone && zip -qr pictures.zip shots)
+    artifacts:
+      - iphone/My-week.ipa
+      - iphone/pictures.zip
