@@ -1,0 +1,5 @@
+name: Runner check
+on: push
+jobs:
+  linux: {runs-on: ubuntu-latest, timeout-minutes: 2, steps: [{run: uname -a}]}
+  mac: {runs-on: macos-15, timeout-minutes: 3, steps: [{run: "xcodebuild -version; ls /Applications | grep Xcode"}]}
