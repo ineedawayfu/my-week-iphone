@@ -1,0 +1,4 @@
+iphone/build/
+iphone/shots/
+*.ipa
+__pycache__/

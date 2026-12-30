@@ -1,0 +1,27 @@
+# Builds My-week.ipa on one of GitHub's Macs, then tries the app on a simulated iPhone.
+name: iPhone app
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Build the app
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash iphone/build.sh
+      - uses: actions/upload-artifact@v4
+        with: {name: My-week, path: iphone/My-week.ipa, if-no-files-found: error}
+  test:
+    name: Try it on a simulated iPhone
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash iphone/build.sh sim && bash iphone/test.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: pictures, path: iphone/shots}
